@@ -1,0 +1,21 @@
+{
+  "definition": "es",
+  "aboutMe": {
+    "title": "Sobre mí",
+    "adjectives": ["hacker","programadora", "desarrolladora web", "científica", "exploradora"],
+    "presentation": "Soy ",
+    "description": "Soy ",
+    "skills": ["Programming", "Web Development", "React", "JavaScript"],
+    "interests": ["Technology", "Art", "Reading"]
+  },
+  "blog": {
+    "posts": ["primero", "segundo"]
+  },
+  "contactMe": {
+    "title": "Contáctame"
+  },
+  "language": {
+    "title": "Lenguaje",
+    "types": ["Inglés", "Español"]
+  }
+}

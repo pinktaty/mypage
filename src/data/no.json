@@ -1,0 +1,49 @@
+{
+  "definition": "no",
+  "image": "/no.svg",
+  "aboutMe": {
+    "title": "Om meg",
+    "adjectives": ["programmerer", "webutvikler", "vitenskapsmann"],
+    "presentation": "Jeg er en ",
+    "description": "Jeg er ",
+    "skills": ["Programming", "Web Development", "React", "JavaScript"],
+    "interests": ["Technology", "Art", "Reading"]
+  },
+  "projects": {
+    "title": "Prosjekter",
+    "list": [
+      {
+        "title": "Mer kommer",
+        "description": "Description of Project 2...",
+        "technologies": ["Java", "libGdx", "Next.js", "Rust"]
+      },
+      {
+        "title": "Datastrukturer",
+        "description": "Datastrukturer programmert i Java.",
+        "technologies": ["Java"]
+      },
+      {
+        "title": "Purrfect Catousine",
+        "description": "Et terminalspill utviklet med designmønstre.",
+        "technologies": ["Java"]
+      },
+      {
+        "title": "iDeal's Web App",
+        "description": "En nettapplikasjon skapt for en renseribedrift.",
+        "technologies": ["Bootstrap", "Javascript", "HTML, CSS"]
+      },
+      {
+        "title": ".this",
+        "description": "Min personlige side og første prosjekt utviklet med React.",
+        "technologies": ["React.js", "Tailwind CSS", "Javascript, HTML\nCSS"]
+      }
+    ]
+  },
+  "contactMe": {
+    "title": "Kontakt meg"
+  },
+  "language": {
+    "title": "Språk",
+    "types": ["Engelsk", "Spansk", "Norsk"]
+  }
+}
