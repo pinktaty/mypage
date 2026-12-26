@@ -4,7 +4,6 @@ import {useContext} from "react";
 import AboutMe from './components/AboutMe';
 import Blog from './components/Blog';
 import Post from "./components/Post";
-import CV from './components/CV'
 import ContactMe from './components/ContactMe';
 import MenuLanguages from "./components/MenuLanguages";
 import NotFound from './components/NotFound';
@@ -19,7 +18,6 @@ function App() {
             <div>
                 <ul className="sm:space-x-8 justify-end text-white sm:flex font-mono font-bold">
                     <li className="list-none mt-1.5 sm:mt-0"><NavLink to="/">{languageData.aboutMe.title}</NavLink></li>
-                    <li className="list-none mt-1.5 sm:mt-0"><CV/></li>
                     <li className="list-none mt-1.5 sm:mt-0"><NavLink to="/Blog">Blog</NavLink></li>
                     <li className="list-none mt-1.5 sm:mt-0"><ContactMe/></li>
                     <li className="list-none mt-1.5 sm:mt-0"><MenuLanguages/></li>

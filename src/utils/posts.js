@@ -1,12 +1,12 @@
 import matter from 'gray-matter';
 
-export function getAllPosts(postNames) {
+export function getAllPosts(language, postNames) {
     return postNames.map(postName => {
         try {
-            const markdownModule = require(`../posts/${postName}.md`);
+            const markdownModule = require(`../posts/${language}/${postName}.md`);
             const rawContent = markdownModule.default || markdownModule;
 
-            // Parsear con gray-matter
+            // Parsear with gray-matter
             const parsed = matter(rawContent);
 
             return {
@@ -33,7 +33,7 @@ export function getAllPosts(postNames) {
     });
 }
 
-export function getPostBySlug(slug, postNames) {
-    const allPosts = getAllPosts(postNames);
+export function getPostBySlug(language, slug, postNames) {
+    const allPosts = getAllPosts(language, postNames);
     return allPosts.find(post => post.slug === slug);
 }

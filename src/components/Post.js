@@ -1,6 +1,7 @@
 import { useContext, useState } from "react";
 import { useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
+import remarkGfm from 'remark-gfm';
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter/dist/esm/index';
@@ -13,14 +14,15 @@ function Post() {
     // Obtain slug from URL
     const { slug } = useParams();
 
-    // Estado para el lightbox
+    // State for the lightbox
     const [lightboxOpen, setLightboxOpen] = useState(false);
     const [lightboxIndex, setLightboxIndex] = useState(0);
     const [images, setImages] = useState([]);
 
     const { languageData } = useContext(LanguageContext);
     const postNames = languageData.blog.posts;
-    const post = getPostBySlug(slug, postNames);
+    const language= languageData.definition;
+    const post = getPostBySlug(language, slug, postNames);
 
     if (!post) return <NotFound />;
 
@@ -43,8 +45,9 @@ function Post() {
                     {post.date} {post.author && `• ${post.author}`}
                 </p>
 
-                <div className="markdown-content">
+                <div className="markdown-content text-gray-200">
                     <ReactMarkdown
+                        remarkPlugins={[remarkGfm]}
                         components={{
                             // Code
                             code(props) {
@@ -68,7 +71,7 @@ function Post() {
                             // Paragraphs
                             p(props) {
                                 const {children} = props;
-                                return <p className="mb-4 leading-7">{children}</p>;
+                                return <p className="mb-6 leading-7">{children}</p>;
                             },
                             // Headings
                             h1(props) {
@@ -77,11 +80,15 @@ function Post() {
                             },
                             h2(props) {
                                 const {children} = props;
-                                return <h2 className="text-2xl font-bold mt-6 mb-3">{children}</h2>;
+                                return (
+                                    <h2 className="text-2xl font-bold text-white mt-12 pt-8 mb-4 border-t border-gray-800 first:mt-0 first:pt-0 first:border-t-0">
+                                        {children}
+                                    </h2>
+                                );
                             },
                             h3(props) {
                                 const {children} = props;
-                                return <h3 className="text-xl font-bold mt-4 mb-2">{children}</h3>;
+                                return <h3 className="text-xl font-bold text-white mt-8 mb-3">{children}</h3>;
                             },
                             // Lists
                             ul(props) {
@@ -96,15 +103,15 @@ function Post() {
                             a(props) {
                                 const {children, href} = props;
                                 return (<a
-                                    href = {href}
-                                className = "text-blue-400 hover:text-blue-300 underline"
-                                target = "_blank"
-                                rel = "noopener noreferrer"
+                                        href={href}
+                                        className="text-white underline decoration-gray-500 underline-offset-4 hover:decoration-white transition-colors break-words"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                     >
-                                    {children}
-                            </a>
-                            )
-                                ;
+                                        {children}
+                                    </a>
+                                )
+                                    ;
                             },
                             // Bold
                             strong(props) {
@@ -135,6 +142,24 @@ function Post() {
                                         className="max-w-full h-auto rounded-lg my-6 shadow-lg border border-gray-700 cursor-pointer hover:opacity-90 transition-opacity"
                                         onClick={() => openLightbox(src, alt)}
                                     />
+                                );
+                            },
+                            // Tables
+                            table({node, ...props}) {
+                                return (
+                                    <div className="my-6 mx-2 overflow-x-auto border border-gray-700">
+                                        <table className="w-full border-collapse text-sm" {...props} />
+                                    </div>
+                                );
+                            },
+                            th({...props}) {
+                                return (
+                                    <th className="border-r border-gray-700 px-4 py-3 text-left last:border-r-0" {...props}/>
+                                );
+                            },
+                            td({...props}) {
+                                return (
+                                    <td className="border-r border-gray-700 px-4 py-3 text-gray-300 last:border-r-0" {...props}/>
                                 );
                             },
                         }}

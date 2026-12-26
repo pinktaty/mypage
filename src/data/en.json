@@ -2,13 +2,12 @@
   "definition": "en",
   "aboutMe": {
     "title": "About me",
-    "adjectives": ["hacker","programmer", "web developer", "scientist", "explorer"],
+    "adjectives": ["hacker", "researcher", "explorer"],
     "presentation": "I am a ",
-    "description": "I am ",
-    "interests": ["Technology", "Art", "Reading"]
+    "description": "I am "
   },
   "blog": {
-    "posts": ["first", "second"]
+    "posts": ["quant-safety"]
   },
   "contactMe": {
     "title": "Contact me"

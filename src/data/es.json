@@ -2,14 +2,12 @@
   "definition": "es",
   "aboutMe": {
     "title": "Sobre mí",
-    "adjectives": ["hacker","programadora", "desarrolladora web", "científica", "exploradora"],
+    "adjectives": ["hacker","investigadora", "exploradora"],
     "presentation": "Soy ",
-    "description": "Soy ",
-    "skills": ["Programming", "Web Development", "React", "JavaScript"],
-    "interests": ["Technology", "Art", "Reading"]
+    "description": "Soy "
   },
   "blog": {
-    "posts": ["primero", "segundo"]
+    "posts": ["quant-safety"]
   },
   "contactMe": {
     "title": "Contáctame"
